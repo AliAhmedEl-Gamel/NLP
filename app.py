@@ -22,6 +22,7 @@ def predict():
     data = request.get_json(force=True)
     tweet = data.get("tweet", "")
 
+
     X_tfidf = tfidf.transform([tweet])
 
     X_numeric = [extract_pos_features(tweet)]
@@ -34,4 +35,3 @@ def predict():
 
 if __name__ == "__main__":
     app.run(debug=True)
-
